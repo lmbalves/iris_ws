@@ -30,7 +30,7 @@ WS="${IRIS_WS:-$(cd "$(dirname "$0")" && pwd)}"
 # The Stonefish submodule lives inside the workspace.
 STONEFISH_DIR="${STONEFISH_DIR:-$WS/stonefish}"
 
-# Only used to say where the submodules point; the submodule URLs live in
+# Only used to say where the submodules point, since the submodule URLs live in
 # .gitmodules and are the source of truth.
 SUBMODULES="stonefish src/stonefish_ros2 src/iris_stonefish src/iris_control"
 
@@ -67,7 +67,7 @@ as_root() {
 # Initialise and update the submodules. The parent repo pins each commit, so this
 # checks out exactly what was tested instead of whatever a branch happens to hold.
 # `submodule update` leaves a submodule with local commits or uncommitted changes
-# alone when it cannot fast-forward, so it does not eat work; that case is warned.
+# alone when it cannot fast-forward, so it does not eat work. That case is warned.
 sync_submodules() {
   if [ ! -f "$WS/.gitmodules" ]; then
     die "$WS is not the parent repository (no .gitmodules); clone it with --recurse-submodules"
@@ -154,7 +154,7 @@ say "Submodules"
 sync_submodules
 # The Stonefish submodule sits at the workspace root and contains a CMakeLists.txt,
 # so colcon treats it as another (plain cmake) package unless it is marked. Created
-# here so a fresh clone is correct without anyone having to remember it; the
+# here so a fresh clone is correct without anyone having to remember it. The
 # `--base-paths src` on the build below covers the case where it is missing.
 if [ -d "$STONEFISH_DIR" ] && [ ! -e "$STONEFISH_DIR/COLCON_IGNORE" ]; then
   : > "$STONEFISH_DIR/COLCON_IGNORE"
@@ -197,7 +197,7 @@ fi
 # rosdep update fails with "rosdep has not yet been initialized" (exit 1) when the
 # sources directory is missing, which is the case on a fresh machine under
 # --no-sudo: rosdep init was skipped, so there is nothing to update. It must not
-# abort the run; and it only fills a local cache, so skipping it is harmless when
+# abort the run. It only fills a local cache, so skipping it is harmless when
 # the packages are already installed.
 if [ -f /etc/ros/rosdep/sources.list.d/20-default.list ]; then
   rosdep update || warn "rosdep update failed; continuing"

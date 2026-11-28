@@ -31,12 +31,12 @@ If the clone was made without `--recurse-submodules`, `setup_sim.sh` initialises
 them (or run `git submodule update --init --recursive`).
 
 What `setup_sim.sh` does, in order: installs ROS 2 Lyrical and the build
-dependencies if missing; initialises and updates the submodules to the pinned
-commits; configures, builds and installs Stonefish; then runs `rosdep` and
+dependencies if missing, initialises and updates the submodules to the pinned
+commits, configures, builds and installs Stonefish, then runs `rosdep` and
 `colcon build`.
 
-    ./setup_sim.sh              full setup; safe to re-run
-    ./setup_sim.sh --check      report what is present; changes nothing
+    ./setup_sim.sh              full setup, safe to re-run
+    ./setup_sim.sh --check      report what is present, changes nothing
     ./setup_sim.sh --no-sudo    skip the steps that need root
     ./setup_sim.sh --help
 
