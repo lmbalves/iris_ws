@@ -1,0 +1,12 @@
+[submodule "stonefish"]
+	path = stonefish
+	url = git@github.com:lmbalves/stonefish.git
+[submodule "src/stonefish_ros2"]
+	path = src/stonefish_ros2
+	url = git@github.com:lmbalves/stonefish_ros2.git
+[submodule "src/iris_stonefish"]
+	path = src/iris_stonefish
+	url = git@github.com:lmbalves/iris_stonefish.git
+[submodule "src/iris_control"]
+	path = src/iris_control
+	url = git@github.com:lmbalves/iris_control.git
