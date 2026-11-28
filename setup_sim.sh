@@ -152,6 +152,14 @@ as_root apt install -y build-essential cmake git libglm-dev libsdl2-dev libfreet
 # --- 3. Submodules --------------------------------------------------------
 say "Submodules"
 sync_submodules
+# The Stonefish submodule sits at the workspace root and contains a CMakeLists.txt,
+# so colcon treats it as another (plain cmake) package unless it is marked. Created
+# here so a fresh clone is correct without anyone having to remember it; the
+# `--base-paths src` on the build below covers the case where it is missing.
+if [ -d "$STONEFISH_DIR" ] && [ ! -e "$STONEFISH_DIR/COLCON_IGNORE" ]; then
+  : > "$STONEFISH_DIR/COLCON_IGNORE"
+  info "marked $STONEFISH_DIR with COLCON_IGNORE"
+fi
 
 # --- 4. Stonefish library -------------------------------------------------
 say "Stonefish"
@@ -205,7 +213,11 @@ else
 fi
 cd "$WS"
 info "building"
-colcon build --symlink-install --cmake-args -DCMAKE_BUILD_TYPE=Release
+# --base-paths src: the Stonefish submodule sits at the workspace root and has a
+# CMakeLists.txt, so a bare `colcon build` would treat it as a second, plain-cmake
+# package and build it again alongside the library install. Only src/ holds the
+# colcon packages.
+colcon build --base-paths src --symlink-install --cmake-args -DCMAKE_BUILD_TYPE=Release
 
 say "Done"
 cat <<EOF
