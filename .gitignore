@@ -6,6 +6,9 @@ log/
 # Local, not part of the simulation.
 latex_seminar_notes.txt
 
+# Track written by plot_path (ros2 run iris_control plot_path.py) into the cwd.
+robot_path_data.npz
+
 # Editors / OS
 .vscode/
 *.swp
